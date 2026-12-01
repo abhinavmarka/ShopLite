@@ -1,0 +1,127 @@
+.ui-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s var(--ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-btn--sm {
+  padding: 7px 14px;
+  font-size: 0.87rem;
+}
+
+.ui-btn--md {
+  padding: 11px 18px;
+  font-size: 0.94rem;
+}
+
+.ui-btn--primary {
+  background: linear-gradient(135deg, var(--accent), #ea580c);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(194, 65, 12, 0.5);
+}
+
+.ui-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.ui-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(194, 65, 12, 0.55);
+}
+
+.ui-btn--primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.ui-btn--secondary {
+  background: var(--surface-solid);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-btn--secondary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(194, 65, 12, 0.4);
+}
+
+.ui-btn--pill {
+  border-radius: 999px;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.ui-btn--pill:hover:not(:disabled) {
+  color: var(--text);
+  border-color: rgba(24, 20, 17, 0.28);
+  transform: translateY(-1px);
+}
+
+.ui-btn--pill.is-active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.ui-btn--ghost:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+
+.ui-btn--danger {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.ui-btn--danger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+  transform: translateY(-1px);
+}
